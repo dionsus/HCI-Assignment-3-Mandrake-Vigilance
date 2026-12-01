@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14231c">
+  <meta name="description" content="A three-minute audiovisual vigilance experiment set in a magical herbology greenhouse.">
+  <title>Mandrake Vigilance Challenge</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/leaf.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="metrics.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body data-state="WELCOME">
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="identity">
+        <img src="assets/images/leaf.svg" width="32" height="32" alt="">
+        <span>Herbology Lab</span>
+      </div>
+      <span class="experiment-label">Vigilance experiment</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="intro" class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Mandrake <span>Vigilance</span><br class="title-break"> Challenge</h1>
+      <p>A Multimodal Psychomotor Vigilance Game</p>
+    </section>
+
+    <div id="experiment" class="experiment">
+      <section class="station" aria-label="Experiment station">
+        <div id="game-hud" class="hud" hidden>
+          <div><span>Elapsed Time</span><strong id="elapsed">0:00 <small>/ 3:00</small></strong></div>
+          <div><span>Trial Count</span><strong id="attempt-count">0</strong></div>
+          <div><span>Last Reaction Time</span><strong id="last-rt">—</strong></div>
+          <div><span>False Starts</span><strong id="false-starts">0</strong></div>
+        </div>
+
+        <figure class="greenhouse">
+          <div id="stage" class="stage" aria-label="Mandrake greenhouse">
+            <div class="stage-label"><span aria-hidden="true"></span> Greenhouse</div>
+            <div class="specimen" aria-hidden="true">
+              <img id="mandrake-waiting" src="assets/images/mandrake-waiting.svg" alt="" draggable="false">
+              <img id="mandrake-stimulus" src="assets/images/mandrake-stimulus.svg" alt="" draggable="false">
+              <div class="spell" id="spell-effect"></div>
+            </div>
+            <img class="wand" src="assets/images/wand.svg" alt="" draggable="false">
+            <div id="feedback" class="feedback" aria-live="off"></div>
+          </div>
+          <figcaption>
+            <span>Specimen <strong>Mandrake</strong></span>
+            <span><kbd>Space</kbd> to cast</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <aside id="welcome" class="briefing">
+        <div class="briefing-heading">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v15H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-1 15a2 2 0 0 1 2-2h13M8 7h7M8 10h5"/></svg>
+          <h2>Field instructions</h2>
+        </div>
+        <p class="scenario">You’re tending a restless Mandrake in the herbology greenhouse. A quick spell sends it back into its pot.</p>
+        <ol class="instructions">
+          <li>Watch the Mandrake carefully.</li>
+          <li>Press <strong>SPACE</strong> as soon as it emerges from the pot and starts screaming.</li>
+          <li>Do not press <strong>SPACE</strong> before the Mandrake appears.</li>
+          <li>Respond as quickly as possible without guessing.</li>
+          <li>The challenge lasts for three minutes.</li>
+        </ol>
+
+        <div class="sound-settings">
+          <label for="volume">Sound volume <output id="volume-value" for="volume">55%</output></label>
+          <div class="sound-controls">
+            <input id="volume" type="range" min="5" max="100" value="55">
+            <button id="test-sound" class="quiet-button" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9h4l4-4v14l-4-4H3V9Zm12-1a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></svg>
+              Test Sound
+            </button>
+          </div>
+        </div>
+        <button id="start-button" class="primary-button" type="button">Start Experiment <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></button>
+        <p id="audio-status" class="audio-status" role="status"></p>
+      </aside>
+    </div>
+
+    <section id="results" class="results" aria-labelledby="result-title" hidden>
+      <header class="result-header">
+        <div>
+          <p class="eyebrow">Experiment report</p>
+          <h2 id="result-title" tabindex="-1">Session Complete</h2>
+          <p id="result-note"></p>
+        </div>
+        <div class="result-actions">
+          <button id="restart-button" class="quiet-button" type="button">Restart Experiment</button>
+          <button id="download-csv" class="primary-button" type="button">Download Raw Data CSV <span aria-hidden="true">↓</span></button>
+          <button id="download-summary" class="quiet-button" type="button">Download Metrics Summary</button>
+        </div>
+      </header>
+
+      <section class="result-panel" aria-labelledby="statistics-title">
+        <h3 id="statistics-title">Basic Trial Statistics</h3>
+        <dl id="statistics" class="statistics"></dl>
+      </section>
+      <section class="result-panel" aria-labelledby="metrics-title">
+        <h3 id="metrics-title">Seven Standard PVT Metrics</h3>
+        <div id="metrics" class="metrics"></div>
+      </section>
+      <section class="result-panel chart-panel" aria-labelledby="chart-title">
+        <h3 id="chart-title">Reaction Time over Trials</h3>
+        <p id="chart-note">Each point represents a measured reaction. False starts and timeouts have no recorded reaction time.</p>
+        <div id="chart" class="chart"></div>
+      </section>
+    </section>
+
+    <noscript><p class="audio-status">Enable JavaScript to run the experiment.</p></noscript>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>HCI · Assignment 3</span>
+    <span>National Tsing Hua University</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2=".15" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#213028"/><stop offset=".56" stop-color="#384635"/><stop offset="1" stop-color="#725443"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".44" y1="0" x2=".55" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#c3ba84"/><stop offset=".35" stop-color="#b1ad7e"/><stop offset=".78" stop-color="#798868"/><stop offset="1" stop-color="#56674f"/>
+    </linearGradient>
+    <radialGradient id="glassLight" cx=".50" cy=".29" r=".7">
+      <stop stop-color="#ffe4a1" stop-opacity=".84"/><stop offset=".64" stop-color="#ebe0a6" stop-opacity=".15"/><stop offset="1" stop-color="#dbd193" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#624732"/><stop offset=".22" stop-color="#775638"/><stop offset="1" stop-color="#3c2921"/>
+    </linearGradient>
+    <radialGradient id="tableLight" cx=".52" cy=".01" r=".76">
+      <stop stop-color="#d09a57" stop-opacity=".65"/><stop offset="1" stop-color="#d09a57" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="planter" x1="0" y1="0" x2="1" y2=".6" gradientUnits="objectBoundingBox">
+      <stop stop-color="#382922"/><stop offset=".4" stop-color="#81503b"/><stop offset=".65" stop-color="#996247"/><stop offset="1" stop-color="#422e27"/>
+    </linearGradient>
+    <linearGradient id="leafLight" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#8d9357"/><stop offset="1" stop-color="#304736"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#596748"/><stop offset="1" stop-color="#243d32"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx=".5" cy=".47" r=".63">
+      <stop offset=".40" stop-color="#171b18" stop-opacity="0"/><stop offset="1" stop-color="#141b19" stop-opacity=".53"/>
+    </radialGradient>
+    <clipPath id="centralGlass">
+      <path d="M379 602V311A341 314 0 0 1 1061 311v291Z"/>
+    </clipPath>
+    <clipPath id="leftGlass">
+      <path d="M-108 599V315A198 185 0 0 1 288 315v284Z"/>
+    </clipPath>
+    <clipPath id="rightGlass">
+      <path d="M1152 599V315a198 185 0 0 1 396 0v284Z"/>
+    </clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".38" numOctaves="3" seed="9" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="leaf">
+      <path d="M0 0C8-23 39-44 72-38 60-9 27 5 0 0Z" fill="url(#leafLight)"/>
+      <path d="M3-1Q35-19 63-34M19-10l6-15m9 7 8-16m-6 16 17 1M50-25l9 2" fill="none" stroke="#a2a16b" stroke-width="1.2" opacity=".37"/>
+    </g>
+    <g id="wispy">
+      <path d="M0 0Q-12-96-54-142M-3-41Q23-88 42-159M-7-73Q-25-128-17-167M-5-61Q39-86 65-112M-8-58Q-54-77-68-102" fill="none" stroke="#677b54" stroke-width="2.5"/>
+      <use href="#leaf" transform="translate(-25 -94)rotate(227)scale(.65)"/>
+      <use href="#leaf" transform="translate(-34 -117)rotate(230)scale(.46)"/>
+      <use href="#leaf" transform="translate(-47 -134)rotate(230)scale(.43)"/>
+      <use href="#leaf" transform="translate(-17 -136)rotate(268)scale(.49)"/>
+      <use href="#leaf" transform="translate(16 -92)rotate(-35)scale(.62)"/>
+      <use href="#leaf" transform="translate(34 -130)rotate(-56)scale(.65)"/>
+      <use href="#leaf" transform="translate(39 -148)rotate(-65)scale(.42)"/>
+      <use href="#leaf" transform="translate(44 -94)rotate(-9)scale(.62)"/>
+      <use href="#leaf" transform="translate(-42 -79)rotate(208)scale(.57)"/>
+    </g>
+    <g id="fern">
+      <path d="M0 2Q34-97 94-130M0 2Q5-132-50-179M0 2Q-45-79-130-108M0 2Q58-29 138-25M0 2Q36-91 51-188" fill="none" stroke="#69815c" stroke-width="3"/>
+      <g fill="url(#leafDark)">
+        <path d="M86-125Q91-145 117-154 108-133 86-125M73-114Q95-124 115-117 94-103 73-114M66-107Q64-128 81-149 84-127 66-107M52-89Q76-101 101-93 83-77 52-89M47-83Q38-109 55-132 62-106 47-83M31-60Q60-73 81-62 63-46 31-60M28-53Q17-77 29-102 40-80 28-53"/>
+        <path d="M-42-170Q-59-177-65-198-46-192-42-170M-29-155Q-28-177-16-195-11-169-29-155M-24-144Q-52-143-74-165-46-164-24-144M-17-127Q-15-152 5-168 8-144-17-127M-10-113Q-39-113-65-137-35-137-10-113M-5-93Q4-117 27-125 24-105-5-93M-1-68Q-34-75-46-98-19-99-1-68"/>
+        <path d="M-113-104Q-133-104-151-123-130-126-113-104M-96-99Q-118-84-145-97-120-108-96-99M-88-95Q-107-110-108-134-86-126-88-95M-68-83Q-93-69-121-82-96-98-68-83M-61-77Q-74-94-73-121-52-109-61-77M-45-65Q-77-50-103-61-77-79-45-65M-26-43Q-54-44-70-31-45-19-26-43"/>
+        <path d="M45-155Q28-169 36-190 52-176 45-155M47-162Q64-167 69-193 49-188 47-162M36-128Q49-151 72-149 68-131 36-128M34-119Q17-143 24-167 43-153 34-119M26-95Q40-123 73-121 59-101 26-95"/>
+        <path d="M121-26Q138-39 167-31 149-18 121-26M104-26Q125-10 146-12 125-29 104-26M88-23Q105-40 135-43 119-26 88-23M69-19Q78-2 102 6 100-15 69-19M60-17Q67-34 101-48 92-21 60-17M43-13Q58 7 84 17 80-7 43-13"/>
+      </g>
+    </g>
+    <g id="climber">
+      <path d="M0 0Q-29 47-4 115t-17 130Q-51 290-33 344M-3 105Q33 132 26 182M-15 226q38 8 37 46" fill="none" stroke="#384b36" stroke-width="4"/>
+      <use href="#leaf" transform="translate(-14 38)rotate(191)scale(.66)"/>
+      <use href="#leaf" transform="translate(-11 55)rotate(58)scale(.64)"/>
+      <use href="#leaf" transform="translate(-8 94)rotate(193)scale(.78)"/>
+      <use href="#leaf" transform="translate(10 127)rotate(54)scale(.85)"/>
+      <use href="#leaf" transform="translate(-7 139)rotate(170)scale(.72)"/>
+      <use href="#leaf" transform="translate(-1 169)rotate(50)scale(.88)"/>
+      <use href="#leaf" transform="translate(-11 204)rotate(156)scale(.85)"/>
+      <use href="#leaf" transform="translate(-23 243)rotate(53)scale(.75)"/>
+      <use href="#leaf" transform="translate(-36 276)rotate(151)scale(.78)"/>
+      <use href="#leaf" transform="translate(-36 314)rotate(65)scale(.65)"/>
+    </g>
+    <g id="hangingPot">
+      <path d="M0-138-39-16M0-138 39-16M0-138V-22" stroke="#7d7150" stroke-width="2.4" fill="none"/>
+      <path d="M-43-17q4 59 43 59t43-59Z" fill="url(#planter)" stroke="#342a21" stroke-width="3"/>
+      <ellipse cy="-17" rx="45" ry="11" fill="#6f5538" stroke="#362d23" stroke-width="3"/>
+      <ellipse cy="-17" rx="38" ry="7" fill="#33281c"/>
+      <path d="M-34 1q32 8 68-2M-23 22q25 7 46-2" fill="none" stroke="#aa7955" opacity=".42"/>
+    </g>
+  </defs>
+
+  <path fill="url(#room)" d="M0 0h1440v810H0z"/>
+
+  <!-- Three bays of antique greenhouse glass, with distant brushy foliage. -->
+  <g clip-path="url(#leftGlass)">
+    <path fill="url(#glass)" d="M0 104h296v515H0z"/>
+    <path d="M-16 380Q36 303 89 435q50-95 104-45 31-43 85-37v266H-16Z" fill="#78886a"/>
+    <path d="M-15 496q43-104 117-51 48-32 73 25 38-54 108-36v184H-15Z" fill="#566f56"/>
+    <path d="m15 186-15 152 122-208 50 11L4 429m160-26 112-206" fill="none" stroke="#e2d6a0" stroke-width="17" opacity=".15"/>
+    <path d="M59 129v470m97-460v460M-1 340h288m-288 130h288" stroke="#455844" stroke-width="9" opacity=".89"/>
+    <path d="M62 129v470m97-460v460M0 335h287m-287 130h287" stroke="#a3a07a" stroke-width="1.5" opacity=".69"/>
+  </g>
+  <path d="M-108 601V315A198 185 0 0 1 288 315v286" fill="none" stroke="#24342b" stroke-width="29"/>
+  <path d="M-108 601V315A198 185 0 0 1 288 315v286" fill="none" stroke="#788269" stroke-width="7"/>
+  <g clip-path="url(#rightGlass)">
+    <path fill="url(#glass)" d="M1143 104h297v515h-297z"/>
+    <path d="M1141 385q67-50 128 30 61-111 112-18 39-19 71-10v233h-311Z" fill="#75886b"/>
+    <path d="M1141 506q44-107 110-47 51-43 89 4 61-70 110-15v172h-309Z" fill="#546b51"/>
+    <path d="m1163 339 139-202 56 4-183 293m160 31 113-210" fill="none" stroke="#e2d6a0" stroke-width="19" opacity=".15"/>
+    <path d="M1283 139v460m98-470v470m-228-259h288m-288 130h288" stroke="#455844" stroke-width="9" opacity=".89"/>
+    <path d="M1286 139v460m98-470v470m-231-264h288m-288 130h288" stroke="#a3a07a" stroke-width="1.5" opacity=".69"/>
+  </g>
+  <path d="M1152 601V315a198 185 0 0 1 396 0v286" fill="none" stroke="#24342b" stroke-width="29"/>
+  <path d="M1152 601V315a198 185 0 0 1 396 0v286" fill="none" stroke="#788269" stroke-width="7"/>
+
+  <g clip-path="url(#centralGlass)">
+    <path fill="url(#glass)" d="M375-5h691v621H375z"/>
+    <path d="M363 470q65-94 156-63 60-96 142-38 61-54 136-28 45-25 86 18 74-44 138 57 55-29 74-8v202H363Z" fill="#839170" opacity=".84"/>
+    <path d="M361 521q58-55 141-50 34-25 83 7 22-48 76-34 61-27 103 8 47-33 99-11 47-8 99 47 48-40 110-23v164H361Z" fill="#6b8463"/>
+    <path d="M364 558q41-51 100-38 53-53 112-16 51-35 119 0 61-55 121-11 58-41 142 30 51-16 120 13l8 93H364Z" fill="#567554"/>
+    <path d="M387 472q-22-91-1-114 31 38 39 92 21-58 51-71-3 46-28 89m479 1q-10-46 10-72 27 36 18 73 37-74 72-61-5 55-42 87" fill="#536f52" opacity=".4"/>
+    <path fill="url(#glassLight)" d="M377 0h687v607H377z"/>
+    <path d="M449 31h66L391 235v-83Zm244-39h50L378 507V445Zm214 49 33 17L564 607h-33Zm161 75v27L757 600h-22Zm-17 194 16 11-151 233-22 5Z" fill="#f8e2aa" opacity=".15"/>
+    <path d="M720-2v607M551 35v570M889 35v570M379 312h682M379 447h682M720 312 436 140m284 172 283-173M720 312 623 12m97 300 97-300" fill="none" stroke="#455841" stroke-width="12"/>
+    <path d="M724 0v605M555 35v570M893 35v570M379 307h682M379 442h682M722 306 440 136m282 170L1001 136" fill="none" stroke="#c0ba8c" stroke-width="2.1" opacity=".65"/>
+    <path d="M505 312a215 204 0 0 1 430 0" fill="none" stroke="#455841" stroke-width="11"/>
+    <path d="M511 309a208 198 0 0 1 418 0" fill="none" stroke="#a9a680" stroke-width="2" opacity=".64"/>
+    <circle cx="720" cy="310" r="21" fill="#43563f" stroke="#aaa67a" stroke-width="2"/>
+    <circle cx="720" cy="310" r="11" fill="#aaa875"/>
+  </g>
+  <path d="M379 600V311A341 314 0 0 1 1061 311v289" fill="none" stroke="#26392e" stroke-width="35"/>
+  <path d="M379 600V311A341 314 0 0 1 1061 311v289" fill="none" stroke="#788466" stroke-width="11"/>
+  <path d="M370 600V311A350 324 0 0 1 1070 311v289" fill="none" stroke="#29392e" stroke-width="3"/>
+
+  <!-- Timber supports and work surface. -->
+  <path d="M298-15h39v625h-39m805-625h40v625h-40" fill="#26372d"/>
+  <path d="M304 0h3v600h-3m832-600h3v600h-3" fill="#777958" opacity=".55"/>
+  <path d="M0 586h1440v40H0" fill="#3e4534"/>
+  <path d="M0 586h1440v5H0" fill="#87906e" opacity=".5"/>
+  <path d="M0 618 1440 618v192H0Z" fill="url(#floor)"/>
+  <path d="M177 602h1086l177 88v120H0V690Z" fill="url(#floor)"/>
+  <path d="M177 602h1086l177 88v120H0V690Z" fill="url(#tableLight)"/>
+  <path d="M177 602h1086l177 88m-1440 0 177-88" fill="none" stroke="#c4955b" stroke-width="3" opacity=".46"/>
+  <path d="M73 656h1294M36 676h1368M0 713h1440M0 756h1440M0 804h1440" fill="none" stroke="#3a2c21" stroke-width="3" opacity=".55"/>
+  <path d="M73 659h1294M36 679h1368M0 717h1440M0 760h1440M0 808h1440" fill="none" stroke="#b68655" stroke-width="1.5" opacity=".46"/>
+  <g fill="none" stroke="#d19a60" stroke-width="1.4" opacity=".33">
+    <path d="M82 686q120 4 247-1t215 0q209 8 463 0 169-5 358 1M43 701q110-7 257-1t208 0q106-3 358 1 307 5 530-1M25 746q114 5 210 0t237-3m295 4q113 2 247-4t409 2M71 776q60 3 126 0t211-2q150 7 277-1t364 1m154-3 182 1M245 632q60 3 127 1t159 0q91 4 166 0t277 0 253-1"/>
+    <path d="M282 740q13-5 45-5t43 4q-15 4-41 5t-47-4zm739-54q11-4 30-4t31 3q-8 4-32 4t-29-3Z"/>
+  </g>
+  <g fill="none" stroke="#362821" stroke-width="1.5" opacity=".36">
+    <path d="M161 635q165 5 361-1 126-4 232 1 187 5 522-1M52 693q158 4 422-3m268 1q243 5 590 0M0 741q145-5 275-1m97-1q160-5 317-1 207 6 426 1m131 1 192-2M2 782q126 5 252 2 141-3 268-1m191 1q104-1 226 2t502-1"/>
+  </g>
+
+  <!-- Shelves, climbing stems, and a few herbology workbench props. -->
+  <g opacity=".85">
+    <path d="M0 522h327v10H0" fill="#8b7050" stroke="#403b2a" stroke-width="3"/>
+    <path d="M16 532h12v58H16m273-58h12v58h-12" fill="#3c4333"/>
+    <path d="M83 478h42l3 42H80Z" fill="url(#planter)" stroke="#3f3328" stroke-width="3"/>
+    <path d="M104 480q-6-39-25-63m25 63q2-39 27-63" fill="none" stroke="#4e6747" stroke-width="3"/>
+    <use href="#leaf" transform="translate(100 452)rotate(213)scale(.66)"/>
+    <use href="#leaf" transform="translate(112 454)rotate(-17)scale(.57)"/>
+    <path d="M209 520v-35q0-7 11-14v-23h12v23q10 7 10 14v35Z" fill="#59715d" stroke="#46543e" stroke-width="3"/>
+    <path d="M213 493h24v17h-24z" fill="#b7ad81" opacity=".56"/>
+    <path d="M260 518v-22q0-14 18-22v-11h12v11q17 8 17 22v22Z" fill="#697c64" stroke="#46543e" stroke-width="3"/>
+    <path d="M275 461h18v6h-18zm-57-16h16v7h-16z" fill="#6a583d"/>
+  </g>
+
+  <use href="#climber" transform="translate(151 -59) scale(1.03)"/>
+  <use href="#climber" transform="translate(1272 -60) scale(-1.16 1.16)"/>
+  <g>
+    <use href="#hangingPot" transform="translate(190 316)"/>
+    <use href="#wispy" transform="translate(190 298)scale(.64)"/>
+    <use href="#fern" transform="translate(183 297)scale(.55 .56)"/>
+    <use href="#hangingPot" transform="translate(1239 324)scale(.96)"/>
+    <use href="#fern" transform="translate(1239 309)scale(.56)"/>
+    <path d="M1241 309q44 22 47 68t44 43" fill="none" stroke="#546c46" stroke-width="3"/>
+    <use href="#leaf" transform="translate(1267 327)rotate(25)scale(.69)"/>
+    <use href="#leaf" transform="translate(1285 365)rotate(64)scale(.7)"/>
+    <use href="#leaf" transform="translate(1291 393)rotate(203)scale(.53)"/>
+  </g>
+  <g opacity=".93">
+    <ellipse cx="106" cy="678" rx="104" ry="18" fill="#30251d" opacity=".5"/>
+    <path d="M29 603h154l-24 63q-43 24-106 1Z" fill="url(#planter)" stroke="#3a3026" stroke-width="3"/>
+    <ellipse cx="106" cy="603" rx="77" ry="19" fill="#8b684b" stroke="#413426" stroke-width="3"/>
+    <ellipse cx="106" cy="605" rx="65" ry="12" fill="#3a3024"/>
+    <use href="#fern" transform="translate(101 607)rotate(-11)scale(1.30)"/>
+    <use href="#wispy" transform="translate(112 607)rotate(19)scale(.98)"/>
+    <use href="#leaf" transform="translate(108 595)rotate(-9)scale(1.65)"/>
+    <use href="#leaf" transform="translate(99 588)rotate(186)scale(1.26)"/>
+  </g>
+  <g opacity=".92">
+    <ellipse cx="1353" cy="658" rx="105" ry="16" fill="#2f261f" opacity=".5"/>
+    <path d="M1285 595h132l-22 52q-35 18-85 1Z" fill="url(#planter)" stroke="#3a3026" stroke-width="3"/>
+    <ellipse cx="1351" cy="596" rx="67" ry="16" fill="#826249" stroke="#413426" stroke-width="3"/>
+    <ellipse cx="1351" cy="598" rx="56" ry="10" fill="#392d23"/>
+    <use href="#fern" transform="translate(1354 597)rotate(13)scale(1.25)"/>
+    <use href="#wispy" transform="translate(1352 597)rotate(-15)scale(1)"/>
+    <use href="#leaf" transform="translate(1341 578)rotate(171)scale(1.47)"/>
+    <use href="#leaf" transform="translate(1362 578)rotate(-12)scale(1.5)"/>
+  </g>
+
+  <path fill="url(#vignette)" d="M0 0h1440v810H0z"/>
+  <path d="M0 0h1440v810H0z" filter="url(#grain)" opacity=".17" style="mix-blend-mode:soft-light"/>
+</svg>
