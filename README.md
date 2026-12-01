@@ -8,7 +8,9 @@ Watch over a potted Mandrake in a magical greenhouse. When it suddenly emerges a
 
 > Inspired by the Mandrake from the Harry Potter universe. Developed as a non-commercial academic project for an HCI course.
 
-The project includes original SVG artwork and synthesizes all sounds with the Web Audio API. The site uses HTML, CSS, and vanilla JavaScript and runs offline with its bundled assets.
+The site uses HTML, CSS, and vanilla JavaScript and runs offline. The greenhouse and transparent prop sprites are bundled WebP illustrations in `assets/images/`. The waiting and emerged sprites share the same pot body and contact shadow, so the sudden change is concentrated on the creature.
+
+`audio.js` prepares reusable Web Audio buffers before the first trial. The creature cry combines irregular vocal pulses, breath noise, and resonances that change as the cry builds. **Test Sound** previews the same cue used during the experiment. A short airy sweep and damped chimes accompany successful responses. All audio is generated locally.
 
 ## Run locally
 
@@ -89,8 +91,8 @@ python3 tests/browser-smoke.py --screenshots /tmp/mandrake-shots
 | Check | Observed result |
 | --- | --- |
 | Node.js test suite | 22 passed, including assignment sample metrics, class boundaries, empty and single-element data, timers, and Web Audio scheduling |
-| Chromium HTTP smoke test | Passed at 1440 × 810 and 390 × 844. The virtual clock exercised the 180-second protocol, all response classes, audio scheduling, UI states, CSV/metric agreement, and restart. The test simulated the visibility event and also checked recovery after an actual refresh. |
-| Real-time Chromium run | Completed after 180.00 seconds of recorded session time, about 180.25 seconds on the external clock, with 65 automated responses |
+| Chromium HTTP smoke test | Passed with the WebP artwork and buffered audio at 1440 × 810 and 390 × 844. The virtual clock exercised the 180-second protocol, all response classes, cry onset and stop, UI states, CSV/metric agreement, and restart. The test simulated the visibility event and also checked recovery after an actual refresh. |
+| Real-time Chromium baseline | Before the audiovisual update, completed after 180.00 seconds of recorded session time, about 180.25 seconds on the external clock, with 65 automated responses |
 | Zero-attempt interruption | Reload preserved interrupted status and metadata in the JSON, showed N/A where appropriate, and exported a header-only CSV |
 | Web Audio preview | Digital output verified in Chromium |
 | Direct `file://` launch | Skipped because the cloud Chromium administrator policy blocks local file navigation |

@@ -54,18 +54,21 @@ h1, h2, h3, p, figure { margin: 0; }
 .experiment { display: grid; grid-template-columns: minmax(0, 2.22fr) minmax(320px, 1fr); gap: 22px; align-items: start; }
 .station { min-width: 0; }
 .greenhouse {
-  border: 1px solid #687158;
+  border: 1px solid #788165;
   border-radius: 15px;
   overflow: hidden;
   background: #1a2b21;
-  box-shadow: 0 18px 45px #0d180f55;
+  box-shadow: 0 18px 45px #0d180f65;
 }
 .stage {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 1.74;
-  background: #45543a url('assets/images/greenhouse.svg') center / cover no-repeat;
+  aspect-ratio: 16 / 9;
+  background:
+    radial-gradient(ellipse at 50% 52%, transparent 47%, #101a1642),
+    #45543a url('assets/images/greenhouse.webp') center 58% / cover no-repeat;
+  box-shadow: inset 0 1px #f5dfab40, inset 0 -1px #151c16a0;
 }
 .stage-label {
   position: absolute;
@@ -89,39 +92,60 @@ h1, h2, h3, p, figure { margin: 0; }
 .specimen {
   position: absolute;
   z-index: 1;
-  width: 38%;
-  height: auto;
+  width: 36%;
   aspect-ratio: 380 / 440;
-  bottom: 6%;
+  bottom: 7.2%;
   left: 50%;
   transform: translateX(-50%);
   pointer-events: none;
 }
-.specimen img { position: absolute; width: 100%; inset: 0; }
+.specimen img { display: block; position: absolute; width: 100%; inset: 0; }
 #mandrake-stimulus { visibility: hidden; }
 [data-state="STIMULUS_ACTIVE"] #mandrake-stimulus { visibility: visible; }
 [data-state="STIMULUS_ACTIVE"] #mandrake-waiting { visibility: hidden; }
 .wand {
   position: absolute;
   z-index: 2;
-  bottom: 5.8%;
-  right: 8%;
-  width: 26%;
-  transform-origin: 82% 69%;
+  bottom: 6.4%;
+  right: 8.8%;
+  width: 25%;
+  transform-origin: 87% 68%;
   pointer-events: none;
 }
-.stage.is-casting .wand { animation: cast 460ms ease-out; }
+.stage.is-casting .wand { animation: cast 460ms cubic-bezier(.24, .7, .34, 1); }
 .spell {
   position: absolute;
   z-index: 2;
-  visibility: hidden;
-  inset: 20% 16% 12%;
+  opacity: 0;
+  inset: 35% 8% 24%;
+  background:
+    radial-gradient(circle at 30% 41%, #ffebbe 1px, #ffdca55c 2px, transparent 4px),
+    radial-gradient(circle at 67% 30%, #ffe5b2 1px, #ffdca555 2px, transparent 4px),
+    radial-gradient(circle at 77% 51%, #ffebbe 1px, #ffdca555 2px, transparent 4px),
+    radial-gradient(circle at 23% 62%, #ffe5b2 1px, transparent 3px),
+    radial-gradient(ellipse at 49% 64%, #ffd77a70, #ffd07824 40%, transparent 69%);
+  transform-origin: 50% 65%;
+  pointer-events: none;
+}
+.spell::before {
+  content: "";
+  position: absolute;
+  inset: 49% 20% 16%;
+  border: 1px solid transparent;
+  border-bottom-color: #ffe1a4b0;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #ffebadad, #fbd78824 50%, transparent 69%);
+  transform: rotate(-11deg);
 }
 .stage.is-casting .spell { animation: glow 470ms ease-out; }
-@keyframes cast { 0% { transform: rotate(0); } 32% { transform: rotate(22deg) translateY(-14%); } }
-@keyframes glow { 0% { visibility: visible; opacity: .8; transform: scale(.62); } 100% { visibility: visible; opacity: 0; transform: scale(1.45); } }
+@keyframes cast {
+  0%, 100% { transform: rotate(0); }
+  31% { transform: translateY(-8%) rotate(18deg); }
+}
+@keyframes glow {
+  0% { opacity: 0; transform: translateY(5%) scale(.84); }
+  30% { opacity: .78; }
+  100% { opacity: 0; transform: translateY(-9%) scale(1.12); }
+}
 .feedback {
   position: absolute;
   z-index: 3;
@@ -298,7 +322,7 @@ body:not([data-state="WELCOME"]) .intro p { margin-top: 5px; font-size: 14px; }
   .intro h1 { font-size: clamp(33px, 10vw, 46px); }
   .intro p { font-size: 13px; }
   .stage, .experiment.is-running .stage { aspect-ratio: 1.27; }
-  .specimen { width: 55%; bottom: 7%; }
+  .specimen { width: 55%; }
   .wand { width: 29%; right: 5%; }
   .stage-label { left: 10px; top: 10px; padding: 4px 8px; font-size: 8px; }
   .feedback { top: 23%; padding: 5px 9px; font-size: 12px; }

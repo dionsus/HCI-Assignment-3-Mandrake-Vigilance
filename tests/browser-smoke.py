@@ -35,13 +35,18 @@ REQUIRED_CSV_FIELDS = (
 PROBE = """
 Math.random = () => 0.5;
 window.audioCalls = [];
+let screamBuffer;
 for (const method of ['start', 'stop']) {
-  const prototype = AudioScheduledSourceNode.prototype;
+  const prototype = AudioBufferSourceNode.prototype;
   const original = prototype[method];
   prototype[method] = function (...args) {
     const result = original.apply(this, args);
-    if (this.type === 'sawtooth' || this.type === 'triangle') {
-      window.audioCalls.push({method, clock: performance.now(), state: document.body.dataset.state});
+    const state = document.body.dataset.state;
+    if (!screamBuffer && method === 'start' && state === 'WELCOME') {
+      screamBuffer = this.buffer;
+    }
+    if (screamBuffer && this.buffer === screamBuffer) {
+      window.audioCalls.push({method, clock: performance.now(), state});
     }
     return result;
   };
@@ -99,10 +104,10 @@ def wait_for_audio_start(page):
     # Web Audio unlocks on a real user gesture even while the test clock is paused.
     deadline = time.monotonic() + 2
     while time.monotonic() < deadline:
-        if len(audio_calls(page, "start")) == 2:
+        if len(audio_calls(page, "start")) == 1:
             return
         time.sleep(0.02)
-    raise AssertionError("The test sound did not schedule two oscillator starts")
+    raise AssertionError("The test sound did not start the scream buffer")
 
 
 def download_file(page, selector, suffix):
@@ -140,9 +145,13 @@ def percentile(values, fraction):
 
 
 def assert_metric_text(page, selector, value, places):
-    text = page.locator(selector).inner_text()
-    formatted = f"{value:.{places}f}"
-    assert re.search(rf"(?<![\d.]){re.escape(formatted)}(?![\d.])", text), (selector, text, formatted)
+    text = page.locator(selector).inner_text().strip()
+    match = re.fullmatch(rf"(\d+\.\d{{{places}}})\s*(?:s⁻¹|%)", text)
+    assert match, (selector, text)
+    # A value halfway between two display values rounds differently in Python
+    # and JavaScript, so compare to the precision of the formatted reading.
+    tolerance = 0.500001 * 10 ** -places
+    assert math.isclose(float(match[1]), value, abs_tol=tolerance), (selector, text, value)
 
 
 def assert_export(page, rows):
@@ -254,7 +263,7 @@ def check_main_flow(browser, url, screenshots):
     assert_state(page, "STIMULUS_ACTIVE")
     assert is_visible(page, "#mandrake-stimulus") and not is_visible(page, "#mandrake-waiting")
     starts = audio_calls(page, "start")
-    assert len(starts) == 2 and all(call["state"] == "STIMULUS_ACTIVE" for call in starts), starts
+    assert len(starts) == 1 and starts[0]["state"] == "STIMULUS_ACTIVE", starts
     save_shot(page, screenshots, "03-stimulus")
     page.keyboard.down("Space")
     assert_state(page, "STIMULUS_ACTIVE")
@@ -262,7 +271,7 @@ def check_main_flow(browser, url, screenshots):
     stops = len(audio_calls(page, "stop"))
     page.keyboard.press("Space")
     assert_state(page, "RESPONSE_FEEDBACK")
-    assert len(audio_calls(page, "stop")) == stops + 2
+    assert len(audio_calls(page, "stop")) == stops + 1
     expect(page.locator("#feedback")).to_contain_text("ms")
     expect(page.locator("#stage")).to_have_class(re.compile("is-casting"))
     save_shot(page, screenshots, "04-response")
@@ -309,7 +318,7 @@ def check_main_flow(browser, url, screenshots):
     page.clock.run_for(1_980)
     assert len(audio_calls(page, "start")) == starts
     page.clock.run_for(40)
-    assert len(audio_calls(page, "start")) == starts + 2
+    assert len(audio_calls(page, "start")) == starts + 1
 
     stops = len(audio_calls(page, "stop"))
     page.evaluate("""() => {
@@ -319,7 +328,7 @@ def check_main_flow(browser, url, screenshots):
     }""")
     assert_state(page, "FINISHED")
     expect(page.locator("#result-title")).to_have_text("Session Interrupted")
-    assert len(audio_calls(page, "stop")) == stops + 2
+    assert len(audio_calls(page, "stop")) == stops + 1
     starts = len(audio_calls(page, "start"))
     page.clock.run_for(15_000)
     assert_state(page, "FINISHED")
