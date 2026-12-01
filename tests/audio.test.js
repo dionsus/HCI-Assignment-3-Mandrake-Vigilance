@@ -29,12 +29,18 @@ function setup() {
       state = 'suspended';
       currentTime = 12;
       destination = {};
-      oscillators = [];
+      sources = [];
       gains = [];
 
       constructor() { harness.context = this; }
 
       resume() { this.state = 'running'; }
+
+      createBuffer(channels, frames, sampleRate) {
+        assert.equal(channels, 1);
+        const signal = new Float32Array(frames);
+        return { sampleRate, duration: frames / sampleRate, getChannelData: () => signal };
+      }
 
       createGain() {
         const node = mockNode({ gain: mockParam() });
@@ -42,17 +48,12 @@ function setup() {
         return node;
       }
 
-      createBiquadFilter() {
-        return mockNode({ frequency: mockParam(), Q: mockParam() });
-      }
-
-      createOscillator() {
+      createBufferSource() {
         const node = mockNode({
-          frequency: mockParam(),
           start(time) { this.startedAt = time; },
           stop(time) { this.stopsAt = time; },
         });
-        this.oscillators.push(node);
+        this.sources.push(node);
         return node;
       }
     },
@@ -60,7 +61,12 @@ function setup() {
   return harness;
 }
 
-test('only starts Web Audio after a user action and restores the chosen volume', async () => {
+function rms(buffer, from, to) {
+  const signal = buffer.getChannelData(0).subarray(from * buffer.sampleRate, to * buffer.sampleRate);
+  return Math.sqrt(signal.reduce((sum, sample) => sum + sample * sample, 0) / signal.length);
+}
+
+test('only initializes Web Audio after enable and uses the chosen volume', async () => {
   const harness = setup();
   harness.audio.setVolume(0.38);
   assert.equal(harness.audio.startScream(), false);
@@ -69,38 +75,40 @@ test('only starts Web Audio after a user action and restores the chosen volume',
   await harness.audio.enable();
   assert.equal(harness.context.state, 'running');
   assert.equal(harness.context.gains[0].gain.value, 0.38);
-  assert.deepEqual(harness.context.oscillators, []);
+  assert.deepEqual(harness.context.sources, []);
 
   harness.audio.setVolume(2);
   assert.equal(harness.context.gains[0].gain.value, 1);
 });
 
-test('uses the same immediately audible onset and one-second ramps for preview and stimulus', async () => {
+test('reuses the same bounded, immediately audible and increasing cry for preview and stimulus', async () => {
   const harness = setup();
   await harness.audio.testSound();
   const { context } = harness;
-  const preview = context.oscillators.slice();
-  const previewGain = context.gains[1].gain.events.slice(0, 2);
-  assert.equal(preview.length, 2);
-  assert.equal(preview[0].startedAt, 12);
-  assert.equal(preview[0].stopsAt, 13.35);
-  assert.ok(previewGain[0][1] > 0);
-  assert.ok(previewGain[1][1] > previewGain[0][1]);
-  assert.equal(previewGain[1][2] - previewGain[0][2], 1);
+  const [preview] = context.sources;
+  assert.equal(preview.startedAt, 12);
+  assert.equal(preview.stopsAt, 13.35);
+
+  const scream = preview.buffer;
+  assert.ok(scream.duration > 10);
+  assert.ok(scream.getChannelData(0).every((sample) => Math.abs(sample) <= 0.481));
+  const initialLevel = rms(scream, 0, 0.025);
+  const raisedLevel = rms(scream, 0.9, 1);
+  const sustainedLevel = rms(scream, 8, 9);
+  assert.ok(initialLevel > 0.04, 'initial audio does not start with a silent fade-in');
+  assert.ok(raisedLevel > 1.4 * initialLevel, 'the cry grows during the first second');
+  assert.ok(sustainedLevel < 1.2 * raisedLevel, 'the cry levels off');
 
   context.currentTime = 12.5;
   assert.equal(harness.audio.startScream(), true);
-  const stimulus = context.oscillators.slice(2);
-  assert.equal(preview[0].stopsAt, 12.505);
-  assert.equal(stimulus[0].startedAt, 12.5);
-  assert.equal(stimulus[0].stopsAt, undefined);
-  assert.deepEqual(context.gains[2].gain.events, previewGain.map(([op, value, time]) => [op, value, time + 0.5]));
-  for (const [index, oscillator] of stimulus.entries()) {
-    assert.deepEqual(oscillator.frequency.events, preview[index].frequency.events.map(([op, value, time]) => [op, value, time + 0.5]));
-  }
+  const [, stimulus] = context.sources;
+  assert.equal(preview.stopsAt, 12.505);
+  assert.equal(stimulus.buffer, scream);
+  assert.equal(stimulus.startedAt, 12.5);
+  assert.equal(stimulus.stopsAt, undefined);
 });
 
-test('stops the scream on response, and limits feedback sound to its brief cue', async () => {
+test('stops the scream on response and uses a distinct, brief spell cue', async () => {
   const harness = setup();
   await harness.audio.enable();
   harness.audio.startScream();
@@ -108,13 +116,14 @@ test('stops the scream on response, and limits feedback sound to its brief cue',
   context.currentTime = 12.25;
   harness.audio.stop();
   assert.deepEqual(context.gains[1].gain.events.slice(-2), [['hold', 12.25], ['ramp', 0, 12.255]]);
-  assert.equal(context.oscillators[0].stopsAt, 12.255);
-  assert.equal(context.oscillators[1].stopsAt, 12.255);
-  harness.audio.playCast();
-  assert.equal(context.oscillators.length, 4);
-  assert.equal(context.oscillators[2].stopsAt, 12.45);
-  context.oscillators[0].onended();
-  context.oscillators[1].onended();
+  assert.equal(context.sources[0].stopsAt, 12.255);
+  assert.ok(harness.audio.playCast());
+  const [scream, spell] = context.sources;
+  assert.notEqual(spell.buffer, scream.buffer);
+  assert.equal(spell.buffer.duration, 0.39);
+  assert.ok(rms(spell.buffer, 0, 0.15) > 0.015);
+  scream.onended();
+  assert.equal(scream.connectedTo, null);
   assert.equal(context.gains[1].connectedTo, null);
   assert.equal(context.gains[2].connectedTo, context.gains[0]);
 });
